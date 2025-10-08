@@ -11,6 +11,7 @@ import jakarta.persistence.Id;
 @Entity
 public class Product {
 
+    // Id com auto incremento
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -18,8 +19,10 @@ public class Product {
     private String description;
     private String sku; // código interno
     private String barcode; // código de barras
+    // Preço de custo e preço de venda
     private BigDecimal costPrice;
     private BigDecimal salePrice;
+    // Quantidade em estoque
     private int currentStock;
 
     // Construtores
@@ -37,6 +40,7 @@ public class Product {
         this.currentStock = currentStock;
     }
 
+    // Getters e Setters
     public Long getId() {
         return id;
     }
@@ -96,9 +100,6 @@ public class Product {
     public void setCurrentStock(int currentStock) {
         this.currentStock = currentStock;
     }
-
-    // Getters e Setters
-
     
 
 

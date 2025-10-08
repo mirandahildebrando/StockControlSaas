@@ -14,9 +14,11 @@ import jakarta.persistence.Id;
 @Entity
 public class User {
 
+    // Id com auto incremento
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    // Username, email, password e role
     private String username;
     @Column(unique = true, nullable = false)
     private String email;
