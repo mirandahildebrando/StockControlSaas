@@ -7,7 +7,6 @@ import org.springframework.stereotype.Service;
 import com.SaasStockControl.StockControlSaas.model.User;
 import com.SaasStockControl.StockControlSaas.repository.UserRepository;
 
-import jakarta.persistence.Id;
 
 // Criando o serviço para a entidade User
 @Service
