@@ -2,7 +2,11 @@ package com.SaasStockControl.StockControlSaas.model;
 
 import java.time.LocalDateTime;
 
+import com.SaasStockControl.StockControlSaas.MovementType;
+
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -25,7 +29,8 @@ public class StockMovement {
     @JoinColumn(name = "user_id")
     private User user;
     // Tipo de movimento: entrada ou saída
-    private String type;
+    @Enumerated(EnumType.STRING)
+    private MovementType type;
     // Quantidade movimentada
     private int quantity;
     // Data e hora do movimento
@@ -36,7 +41,7 @@ public class StockMovement {
 
     }
 
-    public StockMovement(Product product, User user, String type, int quantity, LocalDateTime dateTime) {
+    public StockMovement(Product product, User user, MovementType type, int quantity, LocalDateTime dateTime) {
         this.product = product;
         this.user = user;
         this.type = type;
@@ -67,11 +72,11 @@ public class StockMovement {
         this.user = user;
     }
 
-    public String getType() {
+    public MovementType getType() {
         return type;
     }
 
-    public void setType(String type) {
+    public void setType(MovementType type) {
         this.type = type;
     }
 
